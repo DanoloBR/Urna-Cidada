@@ -1,0 +1,16 @@
+# Ignorar as chaves e credenciais do Firebase (SEGURANÇA!)
+/credencial/
+credencial/
+*.json
+
+# Ignorar arquivos temporários de compilação do Maven
+/target/
+target/
+/dist/
+*.class
+
+# Arquivos locais da IDE (VS Code)
+.vscode/
+.settings/
+.classpath
+.project
