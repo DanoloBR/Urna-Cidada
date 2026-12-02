@@ -6,7 +6,7 @@ Aplicação acadêmica em Java 17 com interface Swing e persistência no Cloud F
 
 1. Configure o Firebase Admin SDK e coloque a credencial em `credencial/urna-cidada.json` na raiz do projeto. O diretório `credencial/` está ignorado pelo Git; não envie essa chave ao repositório.
 2. Crie documentos na coleção `cargos`. Cada documento deve conter `nome`, `digitos`, `tipo`, `ordem` e uma lista `candidatos`.
-3. Inicie `app.App` pela IDE com a raiz do projeto como diretório de execução.
+3. Inicie `app.java` pela IDE com a raiz do projeto como diretório de execução.
 
 Exemplo de documento de cargo:
 
@@ -24,11 +24,10 @@ Exemplo de documento de cargo:
 
 Use `majoritario` ou `proporcional` no campo `tipo`. A ordem explícita define a sequência da votação; documentos antigos sem `ordem` são ordenados por quantidade de dígitos decrescente e, em caso de empate, pelo ID do documento. `FirebaseService.salvarCargo(cargo, ordem)` grava o cargo e sua lista de candidatos nesse formato.
 
-Para guardar fotos dentro do projeto, coloque os arquivos na pasta `src/main/resources/fotos-candidatos/`. No Firestore, configure o campo `fotoUrl` do candidato com o caminho relativo, por exemplo `fotos-candidatos/ana-silva.jpg`. O arquivo é incluído no JAR e no pacote do pendrive. Também é possível adicionar fotos depois da montagem colocando-as na pasta `fotos-candidatos/` ao lado do arquivo de execução e usando o mesmo caminho no Firestore. URLs HTTP ou HTTPS continuam aceitas. Sem `fotoUrl`, a urna mostra um espaço reservado. A interface também mostra a etapa atual e oferece a opção **Mostrar foto do candidato**.
+Para guardar fotos dentro do projeto, coloque os arquivos na pasta `src/main/resources/fotos-candidatos/`. No Firestore, configure o campo `fotoUrl` do candidato com o caminho relativo, por exemplo `fotos-candidatos/ana-silva.jpg`. Considere o tipo do map como uma String O arquivo é incluído no JAR e no pacote do pendrive. Também é possível adicionar fotos depois da montagem colocando-as na pasta `fotos-candidatos/` ao lado do arquivo de execução e usando o mesmo caminho no Firestore.
 
 Cada confirmação cria um documento novo na coleção `votos`, com cargo, número digitado, situação do voto e horário do servidor. A tela só passa ao próximo cargo depois que o Firestore confirma a gravação.
 
-Cada clique nas teclas numéricas reproduz um som curto carregado de `src/main/resources/sons/tecla.wav`.
 
 ## Apuração de votos
 
@@ -48,7 +47,7 @@ O projeto inclui `montar-pendrive.ps1`, que cria uma pasta portátil com runtime
 powershell -NoProfile -ExecutionPolicy Bypass -File .\montar-pendrive.ps1
 ```
 
-O pacote será criado em `dist/Urna-Cidada-Pendrive`. Copie `credencial/urna-cidada.json` manualmente para a subpasta `credencial` do pacote, copie a pasta inteira para o pendrive e abra `Executar-Urna-Pendrive.bat`. As fotos ficam em `fotos-candidatos/`, ao lado do arquivo de execução. O computador que usar o pendrive precisa estar conectado à internet, mas não precisa ter Java instalado. A pasta e o runtime gerados são para Windows. A chave Firebase dá acesso ao banco; guarde o pendrive com cuidado e não compartilhe essa credencial.
+O pacote será criado em `dist/Urna-Cidada-Pendrive`. Copie `credencial/urna-cidada.json` manualmente para a subpasta `credencial` do pacote, copie a pasta inteira para o pendrive e abra `Executar-Urna-Pendrive.bat. O computador que usar o pendrive precisa estar conectado à internet, mas não precisa ter Java instalado. A pasta e o runtime gerados são para Windows. A chave Firebase dá acesso ao banco; guarde o pendrive com cuidado e não compartilhe essa credencial.
 
 
 [Mensagem secreta.](https://dontpad.com/desculpasProf)
