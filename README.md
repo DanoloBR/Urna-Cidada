@@ -49,3 +49,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\montar-pendrive.ps1
 ```
 
 O pacote será criado em `dist/Urna-Cidada-Pendrive`. Copie `credencial/urna-cidada.json` manualmente para a subpasta `credencial` do pacote, copie a pasta inteira para o pendrive e abra `Executar-Urna-Pendrive.bat`. As fotos ficam em `fotos-candidatos/`, ao lado do arquivo de execução. O computador que usar o pendrive precisa estar conectado à internet, mas não precisa ter Java instalado. A pasta e o runtime gerados são para Windows. A chave Firebase dá acesso ao banco; guarde o pendrive com cuidado e não compartilhe essa credencial.
+
+
+Mensagem secreta. 
+Consulte a [documentação oficial][docs].
+
+[docs]: https://exemplo.com
+
